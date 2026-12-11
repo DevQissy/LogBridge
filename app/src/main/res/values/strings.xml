@@ -196,7 +196,4 @@
     <!-- Lowercase on purpose: it is printed at the end of a terminal boot line, not used as a
          button label, so the platform's "OK" capitalisation would look out of place. -->
     <string name="boot_ok" tools:ignore="Typos,ButtonCase">ok</string>
-    <string name="boot_hint">type y to enter, n to quit</string>
-    <string name="boot_key_yes">y</string>
-    <string name="boot_key_no">n</string>
 </resources>

@@ -39,7 +39,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.logbridge.R
-import com.logbridge.ui.components.LogOutlinedButton
 import com.logbridge.ui.theme.LogPrimary
 import com.logbridge.ui.theme.LogTextMuted
 import com.logbridge.ui.theme.TerminalBackground
@@ -222,48 +221,10 @@ fun BootScreen(
         }
 
         Spacer(Modifier.height(22.dp))
-
-        Row(
-            modifier = Modifier.widthIn(max = CONTENT_MAX_WIDTH),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            LogOutlinedButton(
-                onClick = { decide("y") },
-                modifier = Modifier.width(ANSWER_WIDTH),
-            ) {
-                Text(
-                    text = stringResource(R.string.boot_key_yes),
-                    style = mono.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
-                )
-            }
-            LogOutlinedButton(
-                onClick = { decide("n") },
-                modifier = Modifier.width(ANSWER_WIDTH),
-            ) {
-                Text(
-                    text = stringResource(R.string.boot_key_no),
-                    style = mono.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
-                )
-            }
-        }
-
-        Spacer(Modifier.height(12.dp))
-
-        // Its own line rather than beside the buttons: at 360dp the two buttons plus this sentence
-        // do not fit side by side, and a wrapped hint under a button reads as part of it.
-        Text(
-            text = stringResource(R.string.boot_hint),
-            style = mono.copy(fontSize = 11.sp),
-            color = LogTextMuted,
-        )
-
-        Spacer(Modifier.height(28.dp))
     }
 }
 
 private val CONTENT_MAX_WIDTH = 420.dp
-private val ANSWER_WIDTH = 64.dp
 
 /** Tall enough for the longest boot log, so revealing a line does not shift the question. */
 private val LOG_BLOCK_MIN_HEIGHT = 74.dp
