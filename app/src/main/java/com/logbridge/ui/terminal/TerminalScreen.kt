@@ -478,6 +478,7 @@ private fun Motd(
 }
 
 /** Colours follow the logcat convention used by every IDE. */
+@Composable
 private fun entryColor(entry: LogEntry): Color = when (entry.kind) {
     EntryKind.SYSTEM -> LogPrimary
     EntryKind.LOGCAT -> when {

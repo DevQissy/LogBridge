@@ -1,6 +1,9 @@
 package com.logbridge
 
 import android.Manifest
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbDevice
@@ -14,6 +17,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +26,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -30,8 +35,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,7 +63,13 @@ class MainActivity : ComponentActivity() {
         captureAttachIntent(intent)
 
         setContent {
-            LogBridgeTheme {
+            val darkTheme = isSystemInDarkTheme()
+            // uiMode is in configChanges, so flipping the system theme does not recreate the
+            // activity: enableEdgeToEdge() ran once in onCreate and its icon polarity would stay
+            // on the old theme. Re-assert it whenever the palette changes.
+            SystemBarsEffect(darkTheme)
+
+            LogBridgeTheme(darkTheme = darkTheme) {
                 // The UI is English, so the layout runs left to right regardless of the system
                 // locale; a Persian device would otherwise mirror every row.
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -188,6 +201,30 @@ class MainActivity : ComponentActivity() {
         const val ROUTE_CONNECTION = 1
     }
 }
+
+/**
+ * Keeps the status and navigation bar icons legible: dark glyphs on the light palette, light
+ * glyphs on the dark one. Only the icon polarity is ours to set — the bars themselves stay
+ * transparent and the system decides the shade behind them.
+ */
+@Composable
+private fun SystemBarsEffect(darkTheme: Boolean) {
+    val view = LocalView.current
+    if (view.isInEditMode) return
+
+    SideEffect {
+        val window = view.context.findActivity()?.window ?: return@SideEffect
+        WindowCompat.getInsetsController(window, view).apply {
+            isAppearanceLightStatusBars = !darkTheme
+            isAppearanceLightNavigationBars = !darkTheme
+        }
+    }
+}
+
+private fun Context.findActivity(): Activity? =
+    generateSequence(this) { (it as? ContextWrapper)?.baseContext }
+        .filterIsInstance<Activity>()
+        .firstOrNull()
 
 /**
  * Asks for the notification permission the first time a capture starts, so the foreground

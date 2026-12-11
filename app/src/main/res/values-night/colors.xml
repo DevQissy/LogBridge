@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window background before Compose draws: must match the dark palette. -->
+    <color name="logbridge_background">#FF070B10</color>
+    <color name="currentColor">#FFFFFF</color>
+
+</resources>

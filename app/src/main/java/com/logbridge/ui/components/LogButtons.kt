@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
-import com.logbridge.ui.theme.LogBackground
+import com.logbridge.ui.theme.LogOnAccent
 import com.logbridge.ui.theme.LogOutline
 import com.logbridge.ui.theme.LogPrimary
 import com.logbridge.ui.theme.LogTextMuted
@@ -40,7 +40,7 @@ fun LogButton(
         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = LogPrimary,
-            contentColor = LogBackground,
+            contentColor = LogOnAccent,
             disabledContainerColor = LogOutline,
             disabledContentColor = LogTextMuted,
         ),
