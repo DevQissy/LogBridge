@@ -1,11 +1,44 @@
-*.iml
-.gradle
-/local.properties
-/.idea/
-/.workbuddy-ai/
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Build and Gradle outputs
+.gradle/
+.kotlin/
+build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local config and secrets
 local.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+google-services.json
+credentials.json
+secrets.*
+
+# Signing keys and certificates
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+.workbuddy-ai/
+
+# Logs, dumps and OS files
+*.log
+*.hprof
+*.tmp
+.DS_Store
+Thumbs.db
