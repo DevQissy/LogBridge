@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">LogBridge</string>
 
     <string name="status_idle">Ready</string>
@@ -17,7 +17,10 @@
     <string name="devices_title">USB devices</string>
     <string name="devices_subtitle">Devices that expose an ADB interface</string>
     <string name="devices_empty">No USB device found.</string>
-    <string name="devices_count">%1$d devices</string>
+    <plurals name="devices_count">
+        <item quantity="one">%1$d device</item>
+        <item quantity="other">%1$d devices</item>
+    </plurals>
     <string name="device_adb_badge">ADB</string>
 
     <string name="action_connect">Connect</string>
@@ -44,7 +47,10 @@
     <string name="diagnostics_host_android">Android / API</string>
     <string name="diagnostics_host_adb_count">Devices with an ADB interface</string>
     <string name="diagnostics_no_adb_hint">The device is visible but has no ADB interface: “USB debugging” is off on the target, or the phone is in MTP/PTP mode.</string>
-    <string name="diagnostics_endpoints">%1$d endpoints</string>
+    <plurals name="diagnostics_endpoints">
+        <item quantity="one">%1$d endpoint</item>
+        <item quantity="other">%1$d endpoints</item>
+    </plurals>
     <string name="diagnostics_permission_missing">not granted</string>
     <string name="diagnostics_steps_title">ADB handshake steps</string>
     <string name="diagnostics_steps_empty">No handshake yet.</string>
@@ -115,7 +121,9 @@
     <string name="capture_channel">Log capture</string>
     <string name="capture_channel_desc">Live link to the target device</string>
     <string name="capture_notification_title">LogBridge is capturing</string>
-    <string name="capture_notification_text">%1$s lines · %2$d lines/s</string>
+    <!-- The rate is deliberately "N/s" rather than "N lines/s": a plural would have to agree
+         with a number that changes twice a second. -->
+    <string name="capture_notification_text">%1$s lines · %2$d/s</string>
     <string name="capture_notification_stop">Stop</string>
     <!-- Bottom bar actions and the merged connection page. -->
     <string name="terminal_action_save">Save log</string>
@@ -167,7 +175,10 @@
     <string name="connection_log_title">Connection log</string>
     <string name="connection_log_empty">empty</string>
     <string name="connection_log_empty_hint">Nothing recorded yet; the steps appear here as soon as you try to connect.</string>
-    <string name="connection_log_count">%1$d lines</string>
+    <plurals name="connection_log_count">
+        <item quantity="one">%1$d line</item>
+        <item quantity="other">%1$d lines</item>
+    </plurals>
     <string name="source_title">Log source</string>
     <string name="source_local">This device</string>
     <string name="source_remote">Third-party device</string>
@@ -176,4 +187,16 @@
     <string name="source_local_granted">READ_LOGS is granted; every system buffer is being read.</string>
     <string name="local_capture_note">Source: this device (no ADB). Without READ_LOGS only this app’s lines are visible.</string>
     <string name="error_pairing_required">This phone is not paired yet; pair with the 6-digit code first.</string>
+
+    <!-- Boot screen: the spinning globe, then the typed question. -->
+    <string name="boot_prompt">ready to start? (y/n)</string>
+    <string name="boot_line_bridge">mounting adb bridge</string>
+    <string name="boot_line_coast">rasterising coastlines</string>
+    <string name="boot_line_link">opening link</string>
+    <!-- Lowercase on purpose: it is printed at the end of a terminal boot line, not used as a
+         button label, so the platform's "OK" capitalisation would look out of place. -->
+    <string name="boot_ok" tools:ignore="Typos,ButtonCase">ok</string>
+    <string name="boot_hint">type y to enter, n to quit</string>
+    <string name="boot_key_yes">y</string>
+    <string name="boot_key_no">n</string>
 </resources>

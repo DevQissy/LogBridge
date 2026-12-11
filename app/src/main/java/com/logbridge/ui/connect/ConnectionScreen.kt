@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -328,7 +329,7 @@ private fun ConnectionLogCard(log: List<String>, onClear: () -> Unit) {
         subtitle = if (log.isEmpty()) {
             stringResource(R.string.connection_log_empty)
         } else {
-            stringResource(R.string.connection_log_count, log.size)
+            pluralStringResource(R.plurals.connection_log_count, log.size, log.size)
         },
         action = {
             if (log.isNotEmpty()) {
@@ -710,7 +711,7 @@ private fun DevicesCard(
         subtitle = if (devices.isEmpty()) {
             stringResource(R.string.devices_subtitle)
         } else {
-            stringResource(R.string.devices_count, devices.size)
+            pluralStringResource(R.plurals.devices_count, devices.size, devices.size)
         },
     ) {
         if (devices.isEmpty()) {
@@ -832,8 +833,9 @@ private fun InterfaceRow(usbInterface: UsbInterfaceInfo) {
             }
             if (usbInterface.endpoints.isNotEmpty()) {
                 Text(
-                    text = stringResource(
-                        R.string.diagnostics_endpoints,
+                    text = pluralStringResource(
+                        R.plurals.diagnostics_endpoints,
+                        usbInterface.endpoints.size,
                         usbInterface.endpoints.size,
                     ),
                     fontFamily = TerminalFontFamily,

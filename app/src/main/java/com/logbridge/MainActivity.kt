@@ -45,6 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.logbridge.adb.AdbConnectionState
 import com.logbridge.adb.LinkKind
+import com.logbridge.ui.boot.BootScreen
 import com.logbridge.ui.connect.ConnectViewModel
 import com.logbridge.ui.connect.ConnectionScreen
 import com.logbridge.ui.terminal.TerminalScreen
@@ -73,6 +74,22 @@ class MainActivity : ComponentActivity() {
                 // The UI is English, so the layout runs left to right regardless of the system
                 // locale; a Persian device would otherwise mirror every row.
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    // The boot screen runs once per launch and not once per rotation: the flag is
+                    // saved, so turning the phone while the question is on screen does not replay
+                    // the typing, and entering the app is not undone by a configuration change.
+                    var booted by rememberSaveable { mutableStateOf(false) }
+
+                    if (!booted) {
+                        BootScreen(
+                            onStart = { booted = true },
+                            onExit = { finishAffinity() },
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .windowInsetsPadding(WindowInsets.safeDrawing),
+                        )
+                        return@CompositionLocalProvider
+                    }
+
                     val connectViewModel: ConnectViewModel = viewModel()
                     val terminalViewModel: TerminalViewModel = viewModel()
 
