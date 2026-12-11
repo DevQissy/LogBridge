@@ -39,6 +39,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.logbridge.R
+import com.logbridge.ui.theme.LogAmber
 import com.logbridge.ui.theme.LogPrimary
 import com.logbridge.ui.theme.LogTextMuted
 import com.logbridge.ui.theme.TerminalBackground
@@ -90,16 +91,41 @@ fun BootScreen(
 
     var input by remember { mutableStateOf("") }
     var accepted by remember { mutableStateOf(false) }
+    var notice by remember { mutableStateOf<String?>(null) }
 
-    // Both the keyboard and the two buttons funnel through here, so a double answer (a tap while
-    // the last keystroke is still being delivered) cannot start the app twice.
+    val cancelledNotice = stringResource(R.string.boot_unlock_cancelled)
+    val unavailableNotice = stringResource(R.string.boot_unlock_unavailable)
+
+    val focusRequester = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+
+    // Clearing the answer and putting the caret back: after a dismissed credential prompt the
+    // screen has to look exactly as it did before, or the user is left holding a stale "y" that
+    // would re-prompt on the next keystroke.
+    fun askAgain(message: String) {
+        input = ""
+        notice = message
+        focusRequester.requestFocus()
+        keyboard?.show()
+    }
+
+    val unlock = rememberDeviceUnlock(
+        onUnlocked = {
+            accepted = true
+            onStart()
+        },
+        onCancelled = { askAgain(cancelledNotice) },
+        onUnavailable = { askAgain(unavailableNotice) },
+    )
+
+    // Every answer funnels through here, so a double keypress (the last keystroke arriving while
+    // the credential screen is already opening) cannot start the app twice.
     fun decide(answer: String) {
         if (accepted) return
         when (answer.trim().lowercase()) {
-            "y" -> {
-                accepted = true
-                onStart()
-            }
+            // "y" does not open the app by itself: it asks for the phone's own lock screen
+            // credential first, so whoever picked the phone up cannot read the log.
+            "y" -> unlock()
 
             "n" -> {
                 accepted = true
@@ -108,8 +134,6 @@ fun BootScreen(
         }
     }
 
-    val focusRequester = remember { FocusRequester() }
-    val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(promptDone) {
         if (!promptDone) return@LaunchedEffect
         focusRequester.requestFocus()
@@ -193,6 +217,7 @@ fun BootScreen(
                 BasicTextField(
                     value = input,
                     onValueChange = { raw ->
+                        notice = null
                         if (raw.isEmpty()) {
                             input = ""
                         } else {
@@ -216,6 +241,16 @@ fun BootScreen(
                         imeAction = ImeAction.Done,
                     ),
                     keyboardActions = KeyboardActions(onDone = { decide(input) }),
+                )
+            }
+
+            // A dismissed or impossible credential prompt has to say so, otherwise the screen
+            // looks like it ignored the answer.
+            notice?.let { message ->
+                Text(
+                    text = message,
+                    style = mono.copy(fontSize = 12.sp),
+                    color = LogAmber,
                 )
             }
         }
