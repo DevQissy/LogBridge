@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LogBridge</string>
+
+    <string name="status_idle">Ready</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_waiting_auth">Waiting for approval on the device</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_failed">Error</string>
+    <string name="status_disconnected">Disconnected</string>
+
+    <string name="status_idle_hint">Pick a device and connect to it.</string>
+    <string name="status_connecting_hint">Opening the ADB interface on the target device.</string>
+    <string name="status_waiting_auth_hint">Look for the “Allow USB debugging” dialog on the target and tap Allow.</string>
+    <string name="status_connected_hint">The ADB protocol is up and shell commands are running.</string>
+
+    <string name="devices_title">USB devices</string>
+    <string name="devices_subtitle">Devices that expose an ADB interface</string>
+    <string name="devices_empty">No USB device found.</string>
+    <string name="devices_count">%1$d devices</string>
+    <string name="device_adb_badge">ADB</string>
+
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_run_test">Run command test</string>
+    <string name="action_dismiss">Dismiss</string>
+
+    <!-- Troubleshooting: shown when no device with an ADB interface is visible. -->
+    <string name="troubleshoot_title">No device found — check these</string>
+    <string name="troubleshoot_swap_cable">1. Flip the cable: plug the other end into this phone (the host).</string>
+    <string name="troubleshoot_usb_control">2. On the target, open the USB notification and change “USB controlled by” so the target takes the device role (stock Android calls it “This device”).</string>
+    <string name="troubleshoot_otg">3. If the host has an OTG option (for example “USB OTG” in Settings), turn it on.</string>
+    <string name="troubleshoot_usb_debugging">4. Turn on “USB debugging” on the target; enabling developer options alone is not enough.</string>
+    <string name="troubleshoot_autoblocker">5. On Samsung, check Auto Blocker (Settings › Security and privacy › Auto Blocker); “Blocks commands by USB cable” disables USB debugging.</string>
+    <string name="troubleshoot_role_note">The hardware and the OS decide the host/device role; there is no public API to change it, and LogBridge cannot switch roles.</string>
+
+    <!-- Diagnostics screen. -->
+    <string name="diagnostics_back">Back</string>
+    <string name="diagnostics_loading">Reading USB information…</string>
+    <string name="diagnostics_host_title">Host status (this phone)</string>
+    <string name="diagnostics_host_feature">USB Host support</string>
+    <string name="diagnostics_host_device">Device model</string>
+    <string name="diagnostics_host_android">Android / API</string>
+    <string name="diagnostics_host_adb_count">Devices with an ADB interface</string>
+    <string name="diagnostics_no_adb_hint">The device is visible but has no ADB interface: “USB debugging” is off on the target, or the phone is in MTP/PTP mode.</string>
+    <string name="diagnostics_endpoints">%1$d endpoints</string>
+    <string name="diagnostics_permission_missing">not granted</string>
+    <string name="diagnostics_steps_title">ADB handshake steps</string>
+    <string name="diagnostics_steps_empty">No handshake yet.</string>
+    <string name="diagnostics_step_done">done</string>
+    <string name="diagnostics_step_pending">pending</string>
+    <string name="diagnostics_yes">yes</string>
+    <string name="diagnostics_no">no</string>
+
+    <string name="step_connect">Open the USB link</string>
+    <string name="step_cnxn_sent">Send CNXN</string>
+    <string name="step_auth_signature">AUTH: sign the token with the RSA key</string>
+    <string name="step_auth_public_key">AUTH: send the public key (approval dialog)</string>
+    <string name="step_cnxn_received">CNXN received from the target</string>
+    <string name="step_ready">Link ready</string>
+    <string name="step_service_opened">Open the shell service</string>
+
+
+    <string name="device_info_title">Target device</string>
+    <string name="device_info_model">Model</string>
+    <string name="device_info_manufacturer">Manufacturer</string>
+    <string name="device_info_android">Android</string>
+    <string name="device_info_sdk">API</string>
+    <string name="device_info_serial">Serial</string>
+
+
+    <string name="error_permission">USB permission was not granted.</string>
+    <string name="error_unauthorized">Access denied; tap Allow on the target and reconnect.</string>
+    <string name="error_disconnected">The link dropped; check the cable and the debugging state.</string>
+    <string name="error_timeout">The device did not answer in time.</string>
+    <string name="error_protocol">ADB protocol error.</string>
+    <string name="error_rejected">The target rejected the request.</string>
+    <string name="error_no_adb_interface">This device has no ADB interface.</string>
+
+    <string name="cable_removed">The USB cable was unplugged.</string>
+    <string name="test_done">Test finished.</string>
+
+    <!-- Terminal: full screen log viewer. -->
+    <string name="terminal_status_idle">Ready</string>
+    <string name="terminal_status_starting">Starting…</string>
+    <string name="terminal_status_running">Capturing</string>
+    <string name="terminal_status_paused">Paused</string>
+    <string name="terminal_status_stopped">Stopped</string>
+    <string name="terminal_status_failed">Error</string>
+    <string name="terminal_status_no_device">No device</string>
+    <string name="terminal_paused_note">%1$s lines hidden while paused</string>
+    <string name="terminal_action_resume">Resume</string>
+    <string name="terminal_action_start">Start capture</string>
+    <string name="terminal_action_clear">Clear</string>
+    <string name="terminal_action_filters">Filters</string>
+    <string name="terminal_action_connect">Connect…</string>
+    <string name="terminal_motd_title">LogBridge — live Android log terminal</string>
+    <string name="terminal_motd_buffers">logcat -b all -v threadtime · every buffer, every process</string>
+    <string name="terminal_motd_connect">Pick “Connect…” from the menu to attach a device.</string>
+    <string name="terminal_motd_waiting">Waiting for data from the target…</string>
+    <string name="terminal_empty_filtered">No line matches the current filter.</string>
+    <string name="terminal_empty_package">Package “%1$s” is not running or its PID was not found; clear the package filter or start the app on the target.</string>
+
+    <!-- Terminal filters. -->
+    <string name="filter_level">level</string>
+    <string name="filter_package_hint">com.example.app</string>
+    <string name="filter_tag">tag</string>
+    <string name="filter_search">search</string>
+    <string name="filter_crashes">crashes</string>
+    <string name="filter_reset">reset</string>
+    <string name="filter_package_pending">No PID for this package yet; it may not be running.</string>
+
+    <!-- Capture foreground service. -->
+    <string name="capture_channel">Log capture</string>
+    <string name="capture_channel_desc">Live link to the target device</string>
+    <string name="capture_notification_title">LogBridge is capturing</string>
+    <string name="capture_notification_text">%1$s lines · %2$d lines/s</string>
+    <string name="capture_notification_stop">Stop</string>
+    <!-- Bottom bar actions and the merged connection page. -->
+    <string name="terminal_action_save">Save log</string>
+    <string name="terminal_action_pause">Pause the display</string>
+    <string name="terminal_action_connection">Connection and diagnostics</string>
+
+    <string name="connection_title">Connection and diagnostics</string>
+    <string name="settings_display_title">Display</string>
+    <string name="settings_auto_scroll">Auto-scroll</string>
+    <string name="settings_auto_scroll_hint">Stick to the tail of the log as new lines arrive.</string>
+
+    <!-- Two step save dialog. -->
+    <string name="save_title">Save (%1$s lines)</string>
+    <string name="save_question">Save the log as a txt file under Downloads/LogBridge?</string>
+    <string name="save_yes">Yes</string>
+    <string name="save_no">No</string>
+    <string name="save_ok">Confirm</string>
+    <string name="save_writing">Writing the file…</string>
+    <string name="save_done_title">Saved</string>
+    <string name="save_done_body">%1$s lines written:</string>
+    <string name="save_failed_title">Not saved</string>
+    <string name="save_nothing">There is nothing to save.</string>
+    <string name="save_no_permission">Storage permission was not granted; without it nothing can be written to Downloads.</string>
+    <!-- Wi-Fi (wireless debugging) card. -->
+    <string name="wifi_title">Wi-Fi (wireless debugging)</string>
+    <string name="wifi_badge_usb">cable</string>
+    <string name="wifi_badge_wifi">Wi-Fi</string>
+    <string name="wifi_in_use">feeding the log</string>
+    <string name="wifi_hint_android11">Android 11 and newer: turn on “Wireless debugging” on the target and tap “Pair device with pairing code”. Type only the 6-digit code here and press “Pair and connect”; the addresses are found automatically. Pairing is needed once.</string>
+    <string name="wifi_hint_legacy">Android 10 and older: run adb tcpip 5555 from a computer once, then connect to that port.</string>
+    <string name="wifi_address">Connect address</string>
+    <string name="wifi_address_hint">auto</string>
+    <string name="wifi_pair_address">Pairing address</string>
+    <string name="wifi_code">Pairing code</string>
+    <string name="wifi_code_hint">6 digits</string>
+    <string name="wifi_discover">Search</string>
+    <string name="wifi_pair_connect">Pair and connect</string>
+    <string name="wifi_connect">Connect</string>
+    <string name="wifi_disconnect">Disconnect</string>
+    <string name="wifi_notice_found_both">Both services found; the addresses were filled in.</string>
+    <string name="wifi_notice_found_connect">Connect service found.</string>
+    <string name="wifi_notice_found_pairing">Only the pairing service was found; is the pairing dialog still open on the target?</string>
+    <string name="wifi_notice_not_found">Nothing found; type the address by hand (the network may block multicast).</string>
+    <string name="wifi_notice_pair_ok">Paired, but the connect port was not found; press “Connect” or type the address.</string>
+    <string name="wifi_notice_paired_connected">Paired and connected; the log is coming in.</string>
+    <string name="wifi_notice_pair_failed">Pairing failed; check the code and make sure the pairing dialog is open.</string>
+    <string name="wifi_notice_bad_address">The address must look like IP:port.</string>
+    <string name="wifi_notice_code_required">The pairing code must be 6 digits.</string>
+    <string name="connection_log_title">Connection log</string>
+    <string name="connection_log_empty">empty</string>
+    <string name="connection_log_empty_hint">Nothing recorded yet; the steps appear here as soon as you try to connect.</string>
+    <string name="connection_log_count">%1$d lines</string>
+    <string name="source_title">Log source</string>
+    <string name="source_local">This device</string>
+    <string name="source_remote">Third-party device</string>
+    <string name="source_remote_hint">The second phone’s log is captured over the cable or Wi-Fi.</string>
+    <string name="source_local_hint">Reading this phone’s own log. Without READ_LOGS, Android only hands over this app’s lines; you can enable it once with the command below.</string>
+    <string name="source_local_granted">READ_LOGS is granted; every system buffer is being read.</string>
+    <string name="local_capture_note">Source: this device (no ADB). Without READ_LOGS only this app’s lines are visible.</string>
+    <string name="error_pairing_required">This phone is not paired yet; pair with the 6-digit code first.</string>
+</resources>

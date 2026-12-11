@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      USB host mode is required: this phone must be the USB *host* and the target phone the
+      USB *device*. Declaring the feature documents the requirement and keeps the app off
+      devices without host support; it does NOT make the phone a host by itself.
+    -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="true" />
+
+    <!--
+      Capture keeps running while the screen is off, so it runs in a dataSync foreground service.
+      POST_NOTIFICATIONS is what makes that service's notification visible on Android 13+.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+      ADB over Wi-Fi opens a TCP socket to the target and discovers it through mDNS (NsdManager),
+      both of which need the network permission.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!--
+      Only for the "this device" log source. READ_LOGS is signature|privileged|development, so a
+      normal install is refused at runtime and logd hands over just this app's own lines; the
+      declaration exists so the user can enable it with `adb shell pm grant`. Without it the
+      permission could not be granted at all, because the platform rejects granting an undeclared
+      permission.
+    -->
+    <uses-permission
+        android:name="android.permission.READ_LOGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!--
+      Saving to Download/LogBridge needs this only before scoped storage (Android 8 and 9). On
+      Android 10+ MediaStore writes the file without any permission at all.
+    -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:name=".LogBridgeApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.LogBridge"
+        tools:ignore="DataExtractionRules">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.LogBridge"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+              Offers LogBridge when a USB device with an ADB interface (class 255 / subclass 66 /
+              protocol 1) is attached. Accepting the dialog also grants USB permission for that
+              device, so the handshake can start immediately.
+            -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
+        </activity>
+
+        <!-- Receives the answer to the USB permission dialog (explicit pending intent). -->
+        <receiver
+            android:name=".usb.UsbEventReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.logbridge.action.USB_PERMISSION" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Keeps the capture alive in the background. -->
+        <service
+            android:name=".service.CaptureService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+
+</manifest>
