@@ -224,9 +224,7 @@ fun BootScreen(
         Spacer(Modifier.height(22.dp))
 
         Row(
-            modifier = Modifier
-                .widthIn(max = CONTENT_MAX_WIDTH)
-                .fillMaxWidth(),
+            modifier = Modifier.widthIn(max = CONTENT_MAX_WIDTH),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -248,13 +246,17 @@ fun BootScreen(
                     style = mono.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
                 )
             }
-            Spacer(Modifier.weight(1f))
-            Text(
-                text = stringResource(R.string.boot_hint),
-                style = mono.copy(fontSize = 11.sp),
-                color = LogTextMuted,
-            )
         }
+
+        Spacer(Modifier.height(12.dp))
+
+        // Its own line rather than beside the buttons: at 360dp the two buttons plus this sentence
+        // do not fit side by side, and a wrapped hint under a button reads as part of it.
+        Text(
+            text = stringResource(R.string.boot_hint),
+            style = mono.copy(fontSize = 11.sp),
+            color = LogTextMuted,
+        )
 
         Spacer(Modifier.height(28.dp))
     }
